@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.nexo.web.RunWebTests" tests="3" errors="0" skipped="1" failures="1" time="14.220">
+  <testcase name="Transferencia exitosa" classname="com.nexo.web.RunWebTests" time="4.100"/>
+  <testcase name="Rechazo por fondos insuficientes" classname="com.nexo.web.RunWebTests" time="3.900">
+    <failure message="expected 'Fondos insuficientes' but was 'Error'" type="AssertionError">stack...</failure>
+  </testcase>
+  <testcase name="Rechazo por monto invalido" classname="com.nexo.web.RunWebTests" time="0.000">
+    <skipped/>
+  </testcase>
+</testsuite>

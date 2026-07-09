@@ -1,0 +1,9 @@
+requirementId,description,testPattern
+NEXO-1,Una transferencia valida se acredita y queda POSTED,happyPath
+NEXO-2,Una transferencia sin fondos suficientes se rechaza,insufficientFunds
+NEXO-3,Solo el titular puede transferir desde su cuenta,forbiddenWhenNotOwner
+NEXO-4,Un reintento con la misma Idempotency-Key no duplica,idempotentRetry
+NEXO-5,El usuario puede transferir desde el portal web,Transferencia exitosa
+NEXO-6,El portal rechaza transferencias sin fondos,Rechazo por fondos insuficientes
+NEXO-7,El portal valida el monto,Rechazo por monto invalido
+NEXO-8,La billetera movil muestra el saldo,balanceMobile

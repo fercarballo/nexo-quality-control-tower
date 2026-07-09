@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.nexo.transfer.TransferServiceTest" tests="4" errors="0" skipped="0" failures="0" time="0.180">
+  <testcase name="happyPath" classname="com.nexo.transfer.TransferServiceTest" time="0.041"/>
+  <testcase name="insufficientFunds" classname="com.nexo.transfer.TransferServiceTest" time="0.033"/>
+  <testcase name="forbiddenWhenNotOwner" classname="com.nexo.transfer.TransferServiceTest" time="0.029"/>
+  <testcase name="idempotentRetry" classname="com.nexo.transfer.TransferServiceTest" time="0.077"/>
+</testsuite>

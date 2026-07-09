@@ -1,0 +1,52 @@
+# Ejecutor real de CI. Corre la torre en MODO SIMULADO: nunca intenta hablar con Jira desde un
+# pipeline público. Ver docs/adr/ADR-002.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Pruebas + verificación del gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Pruebas
+        run: mvn -B test
+
+      # El gate DEBE fallar sobre los fixtures (incluyen un requisito sin cobertura).
+      # Verificar su modo de fallo es parte del contrato: un gate que nunca falla no prueba nada.
+      - name: Verificar que el gate detecta requisitos sin cobertura
+        run: |
+          set +e
+          mvn -B -q exec:java -Dexec.args="src/test/resources/fixtures" > gate.out 2>&1
+          status=$?
+          set -e
+          cat gate.out
+          if [ "$status" -ne 1 ]; then
+            echo "::error::Se esperaba exit 1 (requisito NEXO-8 sin cobertura), se obtuvo $status"
+            exit 1
+          fi
+          grep -q "NEXO-8" gate.out || { echo "::error::El gate no nombró el requisito sin cobertura"; exit 1; }
+          echo "✅ El gate detectó correctamente el requisito sin cobertura."
+
+      - name: Publicar tablero y payload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: |
+            target/quality-report.md
+            target/xray-payload.json
+          if-no-files-found: ignore

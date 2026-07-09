@@ -1,0 +1,33 @@
+# Pipeline — GitLab CI (definición portable). La ejecución real corre en GitHub Actions.
+image: maven:3.9-eclipse-temurin-21
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths: [.m2/repository]
+
+stages:
+  - test
+  - publish
+
+test:
+  stage: test
+  script:
+    - mvn -B test
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+
+# Publicación real en Jira/Xray. Manual y con variables protegidas: un pipeline nunca debe hablar
+# con Jira sin intención explícita.
+publish-xray:
+  stage: publish
+  when: manual
+  variables:
+    XRAY_MODE: "cloud"
+  script:
+    - mvn -B -q exec:java -Dexec.args="target/surefire-reports"
+  # XRAY_CLIENT_ID y XRAY_CLIENT_SECRET se definen como variables protegidas del proyecto.
